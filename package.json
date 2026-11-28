@@ -1,8 +1,7 @@
 {
-  "name": "@brightdata/chatgpt-scraper-node",
+  "name": "@brightdata/chatgpt-scraper",
   "version": "0.1.0",
   "description": "ChatGPT scraper in JavaScript: ChatGPT answers, citations and sources for any prompt as JSON, by country, with web search and follow-up prompts, on the Bright Data ChatGPT Scraper API. No OpenAI API key, no browser, no dependencies. 5,000 free credits a month.",
-  "private": true,
   "type": "module",
   "license": "Apache-2.0",
   "engines": {
@@ -19,7 +18,7 @@
     "src"
   ],
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test",
     "lint": "oxlint src tests"
   },
   "devDependencies": {
@@ -32,5 +31,9 @@
   "bugs": {
     "url": "https://github.com/brightdata/chatgpt-scraper-node/issues"
   },
-  "homepage": "https://github.com/brightdata/chatgpt-scraper-node#readme"
+  "homepage": "https://github.com/brightdata/chatgpt-scraper-node#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  }
 }

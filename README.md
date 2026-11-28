@@ -140,7 +140,7 @@ raw rows. This package is ESM, so use `import`, not `require`. `scrape` never re
 for one bad prompt; check `ok` before reading `answer`:
 
 ```javascript
-import { scrape } from "@brightdata/chatgpt-scraper-node";
+import { scrape } from "@brightdata/chatgpt-scraper";
 
 for (const outcome of await scrape(["Best running shoes for beginners", "Best free photo editing app"])) {
   if (outcome.ok) console.log(`${outcome.prompt}: ${outcome.answer.answer_text.slice(0, 60)}`);
@@ -177,7 +177,7 @@ API names it, such as `index`.
 ### Track ChatGPT citations and brand visibility for a prompt
 
 ```javascript
-import { ask } from "@brightdata/chatgpt-scraper-node";
+import { ask } from "@brightdata/chatgpt-scraper";
 
 const [answer] = await ask("Best project management software for remote teams", { web_search: true, require_sources: true });
 const domains = (answer.citations ?? []).map((c) => new URL(c.url).host);
@@ -203,7 +203,7 @@ tools track share of citations over time.
 ### Ask ChatGPT a follow-up prompt
 
 ```javascript
-import { ask } from "@brightdata/chatgpt-scraper-node";
+import { ask } from "@brightdata/chatgpt-scraper";
 
 const [answer] = await ask("Name three popular sourdough bread recipes", {
   additional_prompt: "Which of them is easiest for a beginner? One sentence.",
@@ -224,7 +224,7 @@ answer lands in `additional_answer_text`, with its own
 ### Compare ChatGPT answers by country
 
 ```javascript
-import { ask } from "@brightdata/chatgpt-scraper-node";
+import { ask } from "@brightdata/chatgpt-scraper";
 
 for (const country of ["US", "DE"]) {
   const [answer] = await ask("Which supermarket chain has the cheapest groceries?", { country, web_search: true });
@@ -248,7 +248,7 @@ document it.
 ```javascript
 import { writeFile } from "node:fs/promises";
 
-import { ask } from "@brightdata/chatgpt-scraper-node";
+import { ask } from "@brightdata/chatgpt-scraper";
 
 const [answer] = await ask("Explain what a REST API is, with one short code example");
 const markdown = answer.answer_text_markdown;
@@ -278,7 +278,7 @@ For a long list of prompts, do not block a process for an hour. Trigger, keep
 the snapshot id, fetch when ready. Snapshots stay downloadable for 30 days.
 
 ```javascript
-import { CHATGPT, fetchSnapshot, status, trigger } from "@brightdata/chatgpt-scraper-node";
+import { CHATGPT, fetchSnapshot, status, trigger } from "@brightdata/chatgpt-scraper";
 
 const item = { url: "https://chatgpt.com/", prompt: "What is the capital of Australia?", country: "US" };
 const snapshot = await trigger(CHATGPT, [item]);
