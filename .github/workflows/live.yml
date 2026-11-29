@@ -147,7 +147,7 @@ jobs:
           set -o pipefail
           node - <<'JS' | tee -a "$GITHUB_STEP_SUMMARY"
           import assert from "node:assert/strict";
-          import { CHATGPT, fetchSnapshot, status, trigger } from "@brightdata/chatgpt-scraper-node";
+          import { CHATGPT, fetchSnapshot, status, trigger } from "@brightdata/chatgpt-scraper";
 
           const sid = await trigger(CHATGPT, [{ url: "https://chatgpt.com/", prompt: "What is the capital of Australia?" }]);
           let state;
